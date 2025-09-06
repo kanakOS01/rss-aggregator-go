@@ -25,11 +25,11 @@ func (apiCfg *apiConfig) handlerCreateFeedFollow(w http.ResponseWriter, r *http.
 	}
 
 	feed_follow, err := apiCfg.DB.CreateFeedFollow(r.Context(), database.CreateFeedFollowParams{
-		ID: uuid.New(),
+		ID:        uuid.New(),
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),
-		UserID: user.ID,
-		FeedID: params.FeedId,
+		UserID:    user.ID,
+		FeedID:    params.FeedId,
 	})
 	if err != nil {
 		respondWithError(w, 400, fmt.Sprintf("Error creating feed follow: %v", err))
@@ -57,8 +57,8 @@ func (apiCfg *apiConfig) handlerDeleteFeedFollow(w http.ResponseWriter, r *http.
 	}
 
 	err = apiCfg.DB.DeleteFeedFollow(r.Context(), database.DeleteFeedFollowParams{
-		ID: feedFollowID,
-		UserID: user.ID,	
+		ID:     feedFollowID,
+		UserID: user.ID,
 	})
 	if err != nil {
 		respondWithError(w, 400, fmt.Sprintf("Error deleting feed follow: %v", err))
